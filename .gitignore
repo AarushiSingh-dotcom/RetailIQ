@@ -1,10 +1,12 @@
-.streamlit/secrets.toml
+secrets.toml
 venv/
+.venv/
 __pycache__/
 .ipynb_checkpoints/
 .DS_Store
 .env
+.env.*
 .vscode/
 data/raw/
 data/processed/cleaned_retail.csv
-data/processed/customer_retail.csv 
+data/processed/customer_retail.csv

@@ -51,7 +51,12 @@ SEGMENT_COLORS = {
 
 # LOAD DATA
 
-df = load_retail_data()
+demo_mode = st.secrets.get("demo_mode", False)
+if not isinstance(demo_mode, bool):
+    st.error("Set demo_mode to true or false in Streamlit secrets.")
+    st.stop()
+
+df = load_retail_data(demo_mode)
 
 
 # CHART STYLING
@@ -166,7 +171,7 @@ with st.sidebar:
 
     st.caption("SYSTEM STATUS")
 
-    st.success("MySQL Connected")
+    st.success("CSV Demo Mode" if demo_mode else "MySQL Connected")
 
     st.caption("Random Forest • Forecasting")
     st.caption("K-Means • Segmentation")
@@ -179,7 +184,7 @@ with st.sidebar:
 
 # APPLY FILTERS
 
-filtered_df = df.copy()
+filtered_df = df
 
 if selected_country != "All Countries":
 
@@ -205,8 +210,7 @@ if len(date_range) == 2:
 if filtered_df.empty and page in [
     "Overview",
     "Sales Analytics",
-    "Products",
-    "Reports"
+    "Products"
 ]:
 
     st.title(page)
@@ -929,6 +933,9 @@ elif page == "Reports":
     if report_type == "Sales Performance":
 
         st.subheader("Sales Performance Report")
+
+        if filtered_df.empty:
+            st.warning("No transactions are available for the selected country and date range.")
 
         c1, c2, c3 = st.columns(3)
 

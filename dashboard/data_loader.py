@@ -34,29 +34,23 @@ def get_engine():
     )
 
 
-# LOAD SALES DATA FROM MYSQL
+# LOAD SALES DATA
 
 @st.cache_data(ttl=300)
-def load_retail_data():
-
-    engine = get_engine()
-
-    query = """
-        SELECT *
-        FROM retail_transactions
-    """
-
-    with engine.connect() as connection:
-
-        df = pd.read_sql(
-            text(query),
-            connection
+def load_retail_data(demo_mode: bool = False):
+    if demo_mode:
+        source = "Demo transaction file"
+        df = pd.read_csv(
+            DATA_DIR / "cleaned_retail.csv.gz",
+            dtype={"InvoiceNo": str, "StockCode": str},
         )
+    else:
+        source = "MySQL retail_transactions table"
+        with get_engine().connect() as connection:
+            df = pd.read_sql(text("SELECT * FROM retail_transactions"), connection)
 
     if df.empty:
-        raise ValueError(
-            "MySQL retail_transactions table is empty."
-        )
+        raise ValueError(f"{source} is empty.")
 
     df["InvoiceDate"] = pd.to_datetime(
         df["InvoiceDate"]

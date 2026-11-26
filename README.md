@@ -101,49 +101,85 @@ Customer segments:
     ├── .gitignore
     └── README.md
 
-## Installation
+## Run locally
 
-Create a virtual environment and install dependencies:
+Use Python 3.13. From the repository root:
 
-    python -m venv venv
-    python -m pip install -r requirements.txt
+```sh
+python3.13 -m venv .venv
+source .venv/bin/activate
+python -m pip install -r requirements.txt
+```
 
-Create the MySQL database using database/schema.sql.
+For the existing MySQL database, set the following in `.streamlit/secrets.toml`.
+Use a MySQL account with read access to `retail_transactions`.
 
-Run the preprocessing notebooks and import the cleaned dataset using src/database_connection.py.
+```toml
+demo_mode = false
 
-Run the forecasting and segmentation notebooks to generate the required model outputs.
+[mysql]
+host = "localhost"
+port = 3306
+database = "business_intelligence"
+user = "your_mysql_user"
+password = "your_mysql_password"
+```
 
-Configure MySQL credentials in .streamlit/secrets.toml.
+For a fresh MySQL setup only, create the empty database and table with
+`database/schema.sql`, unpack the bundled CSV with
+`gzip -dc data/processed/cleaned_retail.csv.gz > data/processed/cleaned_retail.csv`,
+and import using `src/database_connection.py` (prompts for the local MySQL root password).
 
-Never commit database credentials to GitHub.
+To use the bundled data locally, set `demo_mode = true` at the top of the same
+secrets file. The CSV demo requires no database credentials. Keep the secrets
+file outside Git in both modes.
 
-## Run the Application
+```sh
+python -m streamlit run dashboard/app.py
+```
 
-    python -m streamlit run dashboard/app.py
+## Deploy to Streamlit Community Cloud
 
-## Dataset
+Create an app using repository `AarushiSingh-dotcom/RetailIQ`, branch
+`main`, and main file `dashboard/app.py`. In Advanced settings, select
+Python 3.13 and enter only the following in Secrets before deploying:
 
-UCI Machine Learning Repository - Online Retail Dataset
+```toml
+demo_mode = true
+```
 
-https://archive.ics.uci.edu/dataset/352/online+retail
+The app should show **CSV Demo Mode** in the sidebar. Community Cloud
+reads `requirements.txt` and the versioned transaction and ML output files
+from the repository. [Streamlit deployment guide](https://docs.streamlit.io/deploy/streamlit-community-cloud/deploy-your-app/deploy)
 
-The dataset contains historical retail transactions from December 2010 to December 2011.
+## Dataset and attribution
+
+Chen, D. (2015). *Online Retail* [Dataset]. UCI Machine Learning Repository.
+[DOI 10.24432/C5BW33](https://doi.org/10.24432/C5BW33) ·
+[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
+
+The source covers a UK-based online retailer from December 2010 through
+December 2011. RetailIQ bundles a cleaned derivative with duplicate rows
+removed and revenue and calendar fields added. The dashboard converts
+monetary values from GBP to INR at a fixed demonstration rate of ₹110 per GBP.
 
 ## Limitations
 
-- Forecasts are based on historical retail data.
-- Currency conversion uses a fixed demonstration rate.
-- India is available as a filter but has no original transaction records.
-- Machine learning outputs require regeneration when the dataset changes.
-- Business recommendations are rule-based.
+- Forecasts cover the 30 days after the historical dataset ends.
+- Forecast and RFM segmentation pages and report exports use precomputed outputs
+  from the complete historical dataset. Country and date filters apply to the
+  transaction views and sales report.
+- India remains available as a filter and has zero records in this dataset.
+- Updating the underlying data requires regenerating the ML outputs with the
+  notebooks. For notebook work, also install `jupyter`, `matplotlib`, `seaborn`
+  and `openpyxl`. Saved estimators use scikit-learn 1.9.1.
+- Smart Business Insights uses rules based on the selected historical data.
 
 ## Future Enhancements
 
 - Real-time currency conversion
 - Automated model retraining
 - Live sales data integration
-- Cloud deployment
 - Advanced demand forecasting
 - Role-based authentication
 
@@ -154,7 +190,3 @@ Arushi Singh
 B.Tech Computer Science and Engineering
 
 GD Goenka University
-
-## Project Status
-
-Core development completed | Running locally
