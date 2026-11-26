@@ -1,0 +1,133 @@
+/* MAIN BACKGROUND */
+
+.stApp {
+    background-color: #0C1220;
+    color: #F8FAFC;
+}
+
+/* SIDEBAR */
+
+[data-testid="stSidebar"] {
+    background-color: #141D2F;
+    border-right: 1px solid #29364D;
+}
+
+[data-testid="stHeader"] {
+    background-color: #0C1220;
+}
+
+/* PAGE LAYOUT */
+
+.block-container {
+    padding-top: 2rem;
+    padding-bottom: 2rem;
+    max-width: 1500px;
+}
+
+/* HEADINGS */
+
+h1, h2, h3 {
+    color: #F8FAFC !important;
+    font-weight: 600 !important;
+    letter-spacing: -0.5px;
+}
+
+/* PREMIUM KPI CARDS */
+
+[data-testid="stMetric"] {
+    background: linear-gradient(
+        135deg,
+        #182235,
+        #141D2F
+    );
+    padding: 22px;
+    border: 1px solid #29364D;
+    border-radius: 16px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
+    transition: all 0.3s ease;
+}
+
+[data-testid="stMetric"]:hover {
+    border-color: #A78BFA;
+    transform: translateY(-3px);
+    box-shadow: 0 8px 25px rgba(167, 139, 250, 0.12);
+}
+
+[data-testid="stMetricLabel"] {
+    color: #94A3B8;
+}
+
+[data-testid="stMetricValue"] {
+    color: #F8FAFC;
+    font-weight: 700;
+    font-size: 28px;
+}
+
+/* BUTTONS */
+
+.stButton > button,
+.stDownloadButton > button {
+    background-color: #A78BFA;
+    color: #0C1220;
+    border: none;
+    border-radius: 10px;
+    font-weight: 600;
+    padding: 10px 20px;
+    transition: all 0.2s ease;
+}
+
+.stButton > button:hover,
+.stDownloadButton > button:hover {
+    background-color: #C4B5FD;
+    color: #0C1220;
+}
+
+/* BRANDING */
+
+.brand {
+    font-size: 36px;
+    font-weight: 800;
+    color: #A78BFA;
+    letter-spacing: -1.5px;
+}
+
+.subtitle {
+    color: #94A3B8;
+    font-size: 14px;
+    margin-bottom: 25px;
+}
+
+.section-label {
+    color: #94A3B8;
+    font-size: 12px;
+    letter-spacing: 2px;
+    font-weight: 600;
+}
+
+/* CHARTS */
+
+[data-testid="stPlotlyChart"] {
+    background-color: #182235;
+    border: 1px solid #29364D;
+    border-radius: 16px;
+    padding: 12px;
+}
+
+/* DATA TABLES */
+
+[data-testid="stDataFrame"] {
+    border: 1px solid #29364D;
+    border-radius: 12px;
+    overflow: hidden;
+}
+
+/* SCROLLBAR */
+
+::-webkit-scrollbar {
+    width: 7px;
+}
+
+::-webkit-scrollbar-thumb {
+    background: #475569;
+    border-radius: 10px;
+}
