@@ -35,15 +35,15 @@ RetailIQ is an end-to-end business intelligence platform that transforms retail 
 | Seaborn | Exploratory data analysis |
 | CSS | User interface styling |
 
-## Business Results
+## Business Results in CSV Demo Mode
 
 | Metric | Value |
 |---|---|
 | Total Revenue | INR 117.06 Crore |
-| Total Orders | 19,962 |
+| Total Orders | 19,960 |
 | Total Customers | 4,338 |
 | Units Sold | 5,572,420 |
-| Average Order Value | INR 58,643.03 |
+| Average Order Value | INR 58,648.91 |
 
 Revenue represents positive sales excluding returns and cancellations.
 
@@ -139,6 +139,8 @@ python -m streamlit run dashboard/app.py
 ```
 
 ## Deploy to Streamlit Community Cloud
+
+[Open the public RetailIQ demo](https://retailiq-aarushisingh.streamlit.app/)
 
 Create an app using repository `AarushiSingh-dotcom/RetailIQ`, branch
 `main`, and main file `dashboard/app.py`. In Advanced settings, select
